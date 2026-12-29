@@ -1,0 +1,7 @@
+{
+    "version": 1,
+    "kinds": [
+        {"id": "restart_failed", "group": "servers", "for": ["person", "event"], "on": true, "mail": false},
+        {"id": "restart_held", "group": "servers", "for": ["person", "event"], "on": true, "mail": false}
+    ]
+}

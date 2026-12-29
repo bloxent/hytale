@@ -1,0 +1,41 @@
+{
+  "id": "hytale",
+  "name": "Hytale",
+  "version": "1.0.0",
+  "author": "Zrzur",
+  "license": "PolyForm-Perimeter-1.0.0",
+  "icon": "art/icon.png",
+  "description": "Everything a Hytale server needs in one place: the server as one card, settings as forms, worlds with a way back, players with their rights, mods checked against the exact version of the game before an update breaks them, and planned restarts.",
+  "provider": "Hytale\\HytaleProvider",
+  "autoload": {
+    "Hytale\\": "php/"
+  },
+  "requires": {
+    "panel": "^2.0",
+    "php": "^8.3",
+    "sdk": "^2.0"
+  },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "prefix": "hyta",
+    "screens": [
+      {
+        "id": "main",
+        "area": "server",
+        "path": "hytale",
+        "permission": [
+          "ext.hytale.view"
+        ],
+        "nav": {
+          "label": "Hytale",
+          "icon": "mountain",
+          "order": 50
+        },
+        "when": {
+          "runtime": true
+        }
+      }
+    ]
+  }
+}

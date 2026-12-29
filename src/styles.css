@@ -1,0 +1,670 @@
+/* Your classes start with hyta- so they never touch the panel's. The colours are the panel's, so every theme fits. */
+@import 'tailwindcss/theme.css' layer(theme) prefix(hyta);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(hyta);
+@import '@pterodactyl/sdk/theme.css';
+
+/* The panel's quiet colour is hard to read on its cards. With a part of the text colour in it, it reaches 4.5 to 1 in dark and in light. */
+.hyta-page,
+.hyta-ask {
+    --hyta-quiet: color-mix(in oklab, var(--muted-foreground) 22%, var(--foreground));
+    --hyta-bad: color-mix(in oklab, var(--destructive) 20%, var(--foreground));
+}
+/* The panel's dialog runs from the left, in Arabic too: its title and its buttons as well as the text. */
+[role='dialog'][data-hytale='rtl'] {
+    direction: rtl;
+}
+[role='dialog'][data-hytale] h2,
+.hyta-ask {
+    text-align: start;
+}
+.light :is(.hyta-page, .hyta-ask) {
+    --hyta-bad: color-mix(in oklab, var(--destructive) 60%, var(--foreground));
+}
+.hyta-page :is(button, label, h2, h3, h4),
+[role='dialog'][data-hytale] :is(button, label, h2, h3, h4) {
+    letter-spacing: normal;
+    text-transform: none;
+}
+.hyta-page [role='alert']:has(> svg, > * > svg) {
+    background: none;
+}
+.hyta-page .hyta-text,
+[role='dialog'][data-hytale] .hyta-text {
+    border-color: var(--border);
+    background: none;
+    color: var(--foreground);
+}
+
+.hyta-page,
+.hyta-stack,
+.hyta-ask {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+}
+/* Cards of the panel keep their own box; what is in them gets room. */
+.hyta-stack > * > * {
+    min-width: 0;
+}
+.hyta-stack :is(.hyta-quiet, label) + :is(div, ul, ol, form, input, button, p) {
+    margin-top: 0.5rem;
+}
+.hyta-part {
+    animation: hyta-in 160ms ease-out;
+}
+@keyframes hyta-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+}
+
+.hyta-tabs {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: none;
+}
+.hyta-tab {
+    position: relative;
+    flex: none;
+    min-height: 2.75rem;
+    color: var(--hyta-quiet);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 140ms ease-out, transform 140ms ease-out;
+}
+.hyta-tab::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--primary);
+    opacity: 0;
+    transform: scaleX(0.5);
+    transition: opacity 160ms ease-out, transform 160ms ease-out;
+}
+.hyta-tab:hover,
+.hyta-tab[aria-selected='true'] {
+    color: var(--foreground);
+}
+.hyta-tab[aria-selected='true']::after {
+    opacity: 1;
+    transform: none;
+}
+
+.hyta-quiet {
+    color: var(--hyta-quiet);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+.hyta-wrong {
+    color: var(--hyta-bad);
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+}
+.hyta-link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.hyta-dot {
+    display: inline-block;
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-inline-end: 0.5rem;
+    border-radius: 50%;
+    background: var(--muted-foreground);
+}
+.hyta-dot-good {
+    background: var(--success, #3fa66a);
+}
+.hyta-dot-warn {
+    background: var(--warning, #c8912e);
+}
+.hyta-dot-bad {
+    background: var(--destructive);
+}
+.hyta-problem,
+.hyta-bar,
+.hyta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+.hyta-bar > :is(input, div):first-child,
+.hyta-bar > input {
+    flex: 1 1 14rem;
+    width: auto;
+    min-width: 0;
+}
+.hyta-grow {
+    flex: 1 1 10rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.hyta-grow > .hyta-tag {
+    margin-inline-start: 0.75rem;
+}
+.hyta-waiting {
+    display: flex;
+    justify-content: center;
+    padding-block: 2.5rem;
+}
+.hyta-tag {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.8125rem;
+    color: var(--hyta-quiet);
+}
+
+/* Small quiet buttons and the ones that are only a sign */
+.hyta-small,
+.hyta-picks button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    max-width: 100%;
+    padding-inline: 0.875rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: none;
+    color: var(--foreground);
+    font-size: 0.875rem;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    transition: border-color 140ms ease-out, transform 140ms ease-out, opacity 140ms ease-out;
+}
+.hyta-stack > .hyta-small {
+    align-self: start;
+}
+.hyta-small:hover:enabled,
+.hyta-picks button:hover:enabled {
+    border-color: var(--muted-foreground);
+}
+.hyta-small:active:enabled,
+.hyta-picks button:active:enabled {
+    transform: scale(0.97);
+}
+.hyta-small:disabled,
+.hyta-picks button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+.hyta-picks button[aria-pressed='true'] {
+    border-color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+}
+.hyta-picks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* Lists */
+.hyta-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-block: 0.375rem;
+    border-top: 1px solid var(--border);
+}
+.hyta-list li:first-child {
+    border-top: 0;
+}
+.hyta-list .hyta-dot {
+    margin: 0;
+}
+.hyta-list .hyta-tag > .hyta-dot {
+    margin-inline-end: 0.5rem;
+}
+.hyta-list li > span:not([class]) {
+    flex: 1 1 12rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.hyta-scroll {
+    max-height: 45vh;
+    overflow-y: auto;
+}
+.hyta-list strong {
+    font-weight: 600;
+}
+.hyta-was {
+    font-size: 0.875rem;
+    color: var(--hyta-quiet);
+}
+
+/* The world card: the server on top, its world, players and mods side by side below, one under the other on a phone */
+.hyta-card {
+    border: 1px solid var(--border);
+    border-radius: 0.875rem;
+    background: var(--card);
+    overflow: hidden;
+    transition: border-color 200ms ease-out;
+}
+.hyta-card-on {
+    border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+}
+.hyta-card-on .hyta-state .hyta-dot {
+    animation: hyta-live 2.4s ease-in-out infinite;
+}
+@keyframes hyta-live {
+    50% {
+        opacity: 0.35;
+    }
+}
+.hyta-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem;
+}
+/* The address stays in one piece: on a phone the button goes below it. */
+.hyta-page .hyta-card-head > .hyta-grow {
+    flex: 1 1 15rem;
+}
+.hyta-card-head .hyta-link {
+    text-align: start;
+}
+.hyta-card-head h2 {
+    margin-block: 0.25rem;
+    font-size: 1.625rem;
+    font-weight: 650;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+.hyta-state {
+    display: flex;
+    align-items: center;
+    gap: 0.125rem;
+    font-weight: 500;
+}
+.hyta-state .hyta-was {
+    margin-inline-start: 0.5rem;
+}
+.hyta-parts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+    border-top: 1px solid var(--border);
+    overflow: hidden;
+}
+.hyta-part-of {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+    min-width: 0;
+    padding: 1.125rem 1.25rem;
+    text-align: start;
+    /* A line between neighbours, whatever the number of columns. */
+    box-shadow: -1px 0 0 var(--border), 0 -1px 0 var(--border);
+}
+[dir='rtl'] .hyta-part-of {
+    box-shadow: 1px 0 0 var(--border), 0 -1px 0 var(--border);
+}
+button.hyta-part-of {
+    cursor: pointer;
+    transition: background-color 140ms ease-out;
+}
+button.hyta-part-of:hover {
+    background: color-mix(in srgb, var(--foreground) 4%, transparent);
+}
+button.hyta-part-of:active {
+    background: color-mix(in srgb, var(--foreground) 7%, transparent);
+}
+button.hyta-part-of:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+}
+.hyta-part-title {
+    color: var(--hyta-quiet);
+    font-size: 0.875rem;
+}
+.hyta-part-of strong {
+    max-width: 100%;
+    font-size: 1.375rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+.hyta-part-of span {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+.hyta-card-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+    padding: 0.625rem 1.25rem;
+    border-top: 1px solid var(--border);
+    color: var(--hyta-quiet);
+    font-size: 0.875rem;
+}
+.hyta-card > .hyta-wrong {
+    padding: 0 1.25rem 0.75rem;
+}
+.hyta-versions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.hyta-fields {
+    animation: hyta-in 160ms ease-out;
+}
+.hyta-field {
+    display: grid;
+    gap: 0.5rem 1.5rem;
+    padding-block: 0.875rem;
+    border-top: 1px solid var(--border);
+}
+.hyta-field:first-child {
+    padding-top: 0;
+    border-top: 0;
+}
+.hyta-field:last-child {
+    padding-bottom: 0;
+}
+@media (min-width: 720px) {
+    .hyta-field {
+        grid-template-columns: minmax(0, 1fr) 15rem;
+        align-items: start;
+    }
+}
+.hyta-about {
+    min-width: 0;
+}
+.hyta-about label {
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+}
+.hyta-control {
+    min-width: 0;
+}
+.hyta-control input {
+    width: 100%;
+}
+.hyta-control > * + * {
+    margin-top: 0.5rem;
+}
+.hyta-page .hyta-stack .hyta-stack + .hyta-row {
+    margin-top: 1rem;
+}
+.hyta-stack p + .hyta-row {
+    margin-top: 0.75rem;
+}
+
+/* What is not saved yet stays in reach */
+.hyta-save {
+    position: sticky;
+    bottom: 0.75rem;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--primary);
+    border-radius: 0.75rem;
+    background: var(--card);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 25%);
+}
+.hyta-save > span:first-child {
+    margin-inline-end: auto;
+}
+.hyta-answer {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.8125rem;
+}
+.hyta-answer {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-block: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hyta-page *,
+    .hyta-ask * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Every button can be hit with a finger */
+.hyta-page button,
+.hyta-ask button {
+    min-height: 2.5rem;
+}
+.hyta-moving progress {
+    display: block;
+    width: 100%;
+    height: 0.5rem;
+    margin-block: 0.5rem;
+    border: 0;
+    border-radius: 0.25rem;
+    overflow: hidden;
+    accent-color: var(--primary);
+}
+
+/* Lists of worlds, people, mods */
+.hyta-rows > li {
+    border-top: 1px solid var(--border);
+    padding-block: 0.75rem;
+}
+.hyta-rows > li:first-child {
+    border-top: 0;
+}
+.hyta-row > .hyta-dot {
+    margin: 0;
+}
+.hyta-title {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+.hyta-doing {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.hyta-line {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+.hyta-line > label {
+    font-weight: 500;
+}
+.hyta-line input:not([type='checkbox']) {
+    width: 100%;
+}
+.hyta-facts dd {
+    flex-wrap: wrap;
+    font-size: 1.25rem;
+    overflow-wrap: anywhere;
+}
+
+/* On small screens a theme may keep a bar of its own at the bottom of the window, Roost does. */
+@media (max-width: 1023px) {
+    .hyta-save {
+        bottom: calc(4.75rem + env(safe-area-inset-bottom));
+    }
+}
+
+/* What follows a row, a list or a field in a card keeps its distance. A dialog and a form in columns have a gap of their own. */
+.hyta-stack :is(.hyta-row, .hyta-rows, .hyta-facts, .hyta-bar, .hyta-line, .hyta-moving) + :not(.hyta-ask > *, .hyta-stack > *, .hyta-rows > *, .hyta-row > *, .hyta-grow > *) {
+    margin-top: 0.75rem;
+}
+.hyta-title > .hyta-tag {
+    margin-inline-start: 0.75rem;
+}
+.hyta-line > .hyta-quiet {
+    margin-top: 0;
+}
+.hyta-line > button {
+    align-self: flex-start;
+}
+.hyta-row .hyta-quiet.hyta-cap::first-letter {
+    text-transform: uppercase;
+}
+.hyta-quiet:empty {
+    display: none;
+}
+
+/* What is being done right now, above the tabs' content */
+.hyta-now {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--card);
+}
+.hyta-now > .hyta-dot {
+    margin: 0;
+}
+.hyta-pairs {
+    display: grid;
+    gap: 0.75rem 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+    margin-block: 0.5rem;
+}
+.hyta-pairs dt {
+    color: var(--hyta-quiet);
+    font-size: 0.875rem;
+}
+.hyta-pairs dd {
+    overflow-wrap: anywhere;
+}
+.hyta-small[aria-pressed='true'] {
+    border-color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+}
+.hyta-time {
+    display: flex;
+    gap: 0.5rem;
+}
+.hyta-ask > button {
+    align-self: start;
+}
+
+.hyta-page button + .hyta-quiet {
+    margin-block-start: 0.75rem;
+}
+.hyta-small {
+    flex: none;
+    white-space: nowrap;
+}
+.hyta-page p + .hyta-ask {
+    margin-top: 0.75rem;
+}
+.hyta-part .hyta-line {
+    max-width: 32rem;
+}
+/* Two fields side by side begin at the same height. */
+.hyta-page .hyta-stack .hyta-pairs > .hyta-line,
+.hyta-ask .hyta-pairs > .hyta-line {
+    margin-top: 0;
+}
+
+/* The code for signing in, large enough to read out to somebody */
+.hyta-page .hyta-code {
+    align-self: flex-start;
+    padding: 0;
+    font: inherit;
+    font-size: 1.875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+}
+.hyta-code:hover,
+.hyta-code:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+/* An ID and its group side by side where there is room, the button beside the field itself: as far down as the word above it is high */
+.hyta-two {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+.hyta-two > .hyta-line {
+    flex: 1 1 100%;
+}
+/* Above the button stands an empty word, so that it lies beside the field in every theme */
+.hyta-beside {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+@media (min-width: 720px) {
+    .hyta-two > .hyta-line {
+        flex: 1 1 14rem;
+        max-width: 32rem;
+    }
+    .hyta-beside::before {
+        content: '\200b';
+        font-weight: 500;
+    }
+}
+.hyta-page a.hyta-link {
+    display: inline-block;
+}
+h3.hyta-title {
+    overflow-wrap: anywhere;
+}
+.hyta-stack .hyta-two > .hyta-line {
+    margin-top: 0;
+}
+/* What can be copied stands on the line of the values beside it. */
+.hyta-page dd button {
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    line-height: inherit;
+}
+.hyta-stack .hyta-picks + .hyta-quiet,
+.hyta-page p[role='alert'].hyta-wrong,
+.hyta-page form + .hyta-quiet,
+.hyta-stack .hyta-after {
+    margin-top: 0.5rem;
+}
+/* The language of the page decides where a field starts. Names and numbers keep their own order inside it. */
+.hyta-page[dir='rtl'] input,
+.hyta-ask[dir='rtl'] input {
+    text-align: right;
+}
+.hyta-stack input[hidden] + .hyta-text {
+    margin-top: 0.75rem;
+}
+/* The room the panel leaves for its close button, which these boxes do not have. */
+[role='dialog'][data-hytale] h2 {
+    padding: 0;
+}
+.hyta-stack .hyta-two + .hyta-small {
+    margin-top: 0.75rem;
+}
+/* An ID stays on one line; the buttons go below it where it is narrow. */
+.hyta-row > .hyta-grow {
+    flex-basis: 12.5rem;
+}
